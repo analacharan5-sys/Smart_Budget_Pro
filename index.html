@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Budget Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <h1><i class="fas fa-wallet"></i> BudgetPro</h1>
+    <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+      <i class="fas fa-moon"></i>
+    </button>
+  </header>
+
+  <div class="input-group budget-box">
+    <input type="number" id="budgetInput" placeholder="Set Monthly Budget">
+    <button id="setBudgetBtn"><i class="fas fa-check"></i> Set</button>
+  </div>
+  <p id="budgetError" class="error-msg"></p>
+
+  <div class="summary-cards">
+    <div class="card">
+      <h3>Budget</h3>
+      <p class="money">₹<span id="totalBudget">0</span></p>
+    </div>
+    <div class="card">
+      <h3>Spent</h3>
+      <p class="money spent-color">₹<span id="totalSpent">0</span></p>
+    </div>
+    <div class="card" id="remainingBox">
+      <h3>Balance</h3>
+      <p class="money">₹<span id="remaining">0</span></p>
+    </div>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="expenseChart"></canvas>
+  </div>
+
+  <div class="section-title">Add Transaction</div>
+  <form id="expenseForm">
+    <div class="form-row">
+      <input type="text" id="expenseTitle" placeholder="Description (e.g. Pizza)" required>
+      <input type="number" id="expenseAmount" placeholder="Amount" required>
+    </div>
+    
+    <div class="form-row">
+      <select id="expenseCategory" required>
+        <option value="" disabled selected>Category</option>
+        <option value="Food">🍔 Food</option>
+        <option value="Transport">🚗 Transport</option>
+        <option value="Shopping">🛍️ Shopping</option>
+        <option value="Bills">🧾 Bills</option>
+        <option value="Entertainment">🎬 Entertainment</option>
+        <option value="Health">💊 Health</option>
+        <option value="Others">📦 Others</option>
+      </select>
+      <input type="date" id="expenseDate" required>
+    </div>
+
+    <button type="submit" class="add-btn"><i class="fas fa-plus"></i> Add Expense</button>
+  </form>
+  <p id="expenseError" class="error-msg"></p>
+
+  <div class="tools-header">
+    <select id="filterCategory">
+      <option value="All">All Categories</option>
+      <option value="Food">Food</option>
+      <option value="Transport">Transport</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Bills">Bills</option>
+      <option value="Entertainment">Entertainment</option>
+      <option value="Health">Health</option>
+      <option value="Others">Others</option>
+    </select>
+    <button id="exportBtn" class="icon-btn" title="Export to CSV">
+      <i class="fas fa-file-export"></i>
+    </button>
+  </div>
+
+  <ul id="expenseList" class="expense-list"></ul>
+  
+  <div class="empty-state" id="emptyState">
+    <i class="fas fa-receipt"></i>
+    <p>No transactions yet.</p>
+  </div>
+
+  <div class="reset-section">
+    <button id="resetBtn" class="reset-btn">Reset All Data</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

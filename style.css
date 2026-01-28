@@ -1,0 +1,167 @@
+:root {
+  --primary: #6366f1;
+  --bg: #f3f4f6;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #ef4444;
+  --success: #10b981;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+  --primary: #818cf8;
+  --bg: #111827;
+  --card-bg: #1f2937;
+  --text: #f9fafb;
+  --text-muted: #9ca3af;
+  --border: #374151;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.app {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 500px;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+h1 { font-size: 22px; color: var(--primary); }
+
+.icon-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Inputs */
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+input:focus, select:focus { border-color: var(--primary); background: var(--card-bg); }
+
+/* Budget Box */
+.budget-box { display: flex; gap: 10px; margin-bottom: 5px; }
+.budget-box button { background: var(--primary); color: white; padding: 0 20px; border:none; border-radius:10px; cursor:pointer;}
+
+/* Summary Cards */
+.summary-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+.card {
+  background: var(--bg);
+  padding: 15px 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+.card h3 { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.money { font-size: 15px; font-weight: 600; margin-top: 5px; }
+.over-budget { color: var(--danger); }
+
+/* Progress Bar */
+.progress-container {
+  height: 6px;
+  background: var(--bg);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.5s ease; }
+
+/* Chart Area */
+.chart-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+/* Forms */
+.form-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--text);
+  color: var(--card-bg);
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 5px;
+}
+.add-btn:hover { opacity: 0.9; }
+.error-msg { color: var(--danger); font-size: 12px; height: 18px; margin-top: 5px; }
+
+/* Tools & List */
+.tools-header { display: flex; justify-content: space-between; margin: 20px 0 10px; gap: 10px;}
+.expense-list { list-style: none; max-height: 400px; overflow-y: auto; }
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; } }
+
+.item-left { display: flex; flex-direction: column; }
+.item-title { font-weight: 500; font-size: 14px; }
+.item-date { font-size: 11px; color: var(--text-muted); }
+
+.item-right { display: flex; align-items: center; gap: 15px; }
+.delete-btn {
+  background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 14px;
+}
+.delete-btn:hover { color: var(--danger); }
+
+/* Empty State & Reset */
+.empty-state { text-align: center; color: var(--text-muted); padding: 30px; display: none; }
+.reset-section { margin-top: 30px; text-align: center; }
+.reset-btn { background: none; border: none; color: var(--danger); font-size: 12px; cursor: pointer; text-decoration: underline;}
